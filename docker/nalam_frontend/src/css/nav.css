@@ -1,0 +1,74 @@
+.navbar {
+  height: 10vh;
+  font-family: "Roboto", sans-serif;
+  font-weight: 800;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Shadow effect */
+}
+.navcontent {
+  display: flex;
+  gap: 1.3rem;
+}
+.Link {
+  color: black;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+.Link::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 3px;
+  background: rgb(211, 9, 9); /* Change to your desired underline color */
+  transition: width 0.3s ease-in-out;
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+}
+.Link:hover::after {
+  width: 100%;
+}
+/* .Link:hover {
+  text-decoration: underline;
+} */
+.Logo {
+  width: 12rem;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+}
+.hamburger {
+  display: none;
+}
+@media screen and (max-width: 600px) {
+  .navcontent {
+    position: relative;
+    display: none;
+    position: absolute;
+    top: 20px;
+  }
+  .navbar {
+    width: 2rem;
+    position: fixed;
+    right: 25px;
+    top: 20px;
+    height: 30px;
+  }
+  .hamburger {
+    background: none;
+    border: none;
+    color: black;
+    font-size: 24px;
+    cursor: pointer;
+    display: inline;
+  }
+}

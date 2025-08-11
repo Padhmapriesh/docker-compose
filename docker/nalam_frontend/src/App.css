@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Raleway+Dots&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+}
+.App {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+}
+.main {
+  flex: 1;
+  /* Space for the fixed navbar */
+  overflow-y: auto;
+}
+
+.about,
+.menu,
+.contact {
+  height: 90vh;
+  padding-top: 10vh;
+  scroll-snap-align: start;
+}
+.home {
+  display: grid;
+  padding-top: 5vh;
+  grid-template-columns: 45% 55%;
+  background-color: white;
+}
+.right-column {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.4rem;
+  font-family: "Raleway Dots", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 2;
+}
+
+.right-column span {
+  display: block;
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-family: "Roboto", sans-serif;
+}
+.left-column {
+  padding: 1rem;
+}
+@keyframes up-and-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2rem);
+  }
+}
+.slideshow-img {
+  width: 100%;
+  height: auto;
+  animation: up-and-down 3s ease-in-out infinite;
+}
+@media screen and (max-width: 600px) {
+  .home {
+    padding-top: 0;
+    grid-template-columns: 1fr;
+    height: 100vh;
+  }
+  .right-column {
+    font-size: 1rem;
+  }
+  .right-column span {
+    font-size: 28px;
+  }
+  .about,
+  .menu,
+  .contact {
+    height: 95vh;
+    padding-top: 0vh;
+  }
+}
